@@ -2,6 +2,7 @@ import { Outlet, Link, useLocation } from "react-router-dom";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
 import { LogOut, FileText, LayoutDashboard, Plus, Shield } from "lucide-react";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AppLayout() {
   const { profile, role, signOut } = useAuth();
@@ -46,10 +47,11 @@ export default function AppLayout() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <span className="hidden text-sm text-muted-foreground sm:block">
               {profile?.full_name || profile?.email}
             </span>
+            <ThemeToggle />
             <Button variant="ghost" size="icon" onClick={signOut}>
               <LogOut className="h-4 w-4" />
             </Button>
