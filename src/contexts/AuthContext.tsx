@@ -34,10 +34,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const fetchUserData = async (userId: string) => {
     const [roleRes, profileRes] = await Promise.all([
-      supabase.from("user_roles").select("role").eq("user_id", userId).single(),
+      supabase.from("user_roles").select("role").eq("user_id", userId),
       supabase.from("profiles").select("full_name, email").eq("user_id", userId).single(),
     ]);
-    if (roleRes.data) setRole(roleRes.data.role);
+    if (roleRes.data && roleRes.data.length > 0) {
+      // Prioritize admin role if user has multiple roles
+      const hasAdmin = roleRes.data.some((r) => r.role === "admin");
+      setRole(hasAdmin ? "admin" : roleRes.data[0].role);
+    }
     if (profileRes.data) setProfile(profileRes.data);
   };
 
