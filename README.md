@@ -22,7 +22,7 @@ An elegant platform designed to bridge the gap between students and administrati
 
 Want to see ResolveX in action? Check out our live instance:
 
-**App URL:** [https://afthah-bin-rafi-official.github.io/resolve-flow/](https://afthah-bin-rafi-official.github.io/resolve-flow/)
+**App URL:** [https://afthahmm.github.io/resolve-flow/](https://afthah-bin-rafi-official.github.io/resolve-flow/)
 
 ### Test Credentials
 
