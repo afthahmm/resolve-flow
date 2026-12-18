@@ -18,7 +18,7 @@ An elegant platform designed to bridge the gap between students and administrati
 
 ---
 
-## 🌟 Demo Access
+##  Demo Access
 
 Want to see ResolveX in action? Check out our live instance:
 
